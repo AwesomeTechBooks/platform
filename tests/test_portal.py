@@ -68,8 +68,9 @@ def replace_old_links(source: str) -> str:
         "https://awesometechbooks.github.io/",
     )
     # Deliberate changes made when the site moved to the organisation:
-    # the footer no longer talks about one repository's root LICENSE, and the
-    # old CUDA edition stays on the archived site instead of moving.
+    # the footer no longer talks about one repository's root LICENSE, the old
+    # CUDA edition is read as Markdown in the archived repository (its site is
+    # offline), and NVIDIA moved its programming guide.
     source = source.replace(
         "各书的许可证见对应目录中的 LICENSE 文件；仓库根目录的 LICENSE 仅适用于本站点自身。",
         "各书的许可证见各自仓库的 LICENSE 文件；本首页和共用的网页底层使用 MIT 许可证。",
@@ -77,7 +78,11 @@ def replace_old_links(source: str) -> str:
     source = source.replace(">GitHub 仓库<", ">GitHub 组织<")
     source = source.replace(
         'href="cuda-programming-zh-legacy/"',
-        'href="https://winteryangwt.github.io/Awesome-Tech-Books/cuda-programming-zh-legacy/"',
+        'href="https://github.com/winterYANGWT/Awesome-Tech-Books/blob/main/books/cuda-programming-zh-legacy/src/SUMMARY.md"',
+    )
+    source = source.replace(
+        "https://docs.nvidia.com/cuda/cuda-c-programming-guide/",
+        "https://docs.nvidia.com/cuda/cuda-programming-guide/",
     )
     return source
 
